@@ -11,7 +11,8 @@ NOVA is a personal AI learning project that explores the fundamentals of Generat
 - Terminal-based conversational interface
 - Local LLM execution using Ollama
 - AI-generated responses using Llama
-- Prompt-based interaction
+- **Conversation history** — follow-up questions work, NOVA remembers the chat
+- **PDF question answering** — load a PDF (e.g. class notes) and ask questions from it, using local embeddings and retrieval (simple RAG)
 - No internet or API key needed after setup
 
 ## Tech Stack
@@ -32,19 +33,34 @@ NOVA is a personal AI learning project that explores the fundamentals of Generat
 ## Setup
 
 1. Install Ollama from [ollama.com](https://ollama.com)
-2. Download the model:
+2. Download the models:
 
    ```bash
    ollama pull llama3.1
+   ollama pull nomic-embed-text
    ```
 
-3. Run NOVA:
+3. Install the PDF library:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Run NOVA:
 
    ```bash
    python nova.py
    ```
 
-4. Type your message and press Enter. Type `exit` to quit.
+5. Type your message and press Enter. Type `exit` to quit.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/load <file.pdf>` | Load a PDF and ask questions from it |
+| `/clear` | Clear conversation history and the loaded PDF |
+| `exit` | Quit NOVA |
 
 > Using a different model? Change the `MODEL` value at the top of `nova.py` (for example `llama3.2` or `mistral`) after pulling it with Ollama.
 
@@ -67,10 +83,8 @@ To gain practical experience with Generative AI, understand LLM integration, and
 ## Future Improvements
 
 - Graphical user interface
-- Conversation history
-- Context-aware conversations
-- Document-based question answering
 - Voice interaction
+- Support for more document types (Word, text files)
 
 ---
 
